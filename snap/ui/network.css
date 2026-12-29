@@ -1,0 +1,155 @@
+body:has(#wave:not([hidden])) #center {
+  visibility: hidden;
+}
+.albumStrip .newTile .art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.dayWrap p {
+  margin: 16px 0;
+}
+.waveControls button.pink svg {
+  color: white;
+  fill: white;
+}
+.home .streamHero:after {
+  opacity: 0.13 !important;
+}
+.waveLeft .ink,
+.streamHero .ink {
+  background-image:
+    var(--grain), linear-gradient(#ff285d 26%, #ffa6bf 57%, #ff295e 85%);
+  background-blend-mode: soft-light;
+  background-size:
+    180px,
+    100% 100%;
+}
+#wave:before {
+  transform: rotate(-32deg);
+  background: radial-gradient(
+    ellipse 66% 8% at 50% 58%,
+    #ffd6f7cc,
+    #36c1ff99 40%,
+    transparent 70%
+  );
+}
+.profileField {
+  display: block;
+  color: var(--muted);
+  margin: 18px 0;
+}
+.profileField input {
+  margin-top: 5px;
+  color: var(--fg);
+}
+.posts,
+.inbox {
+  max-width: 980px;
+  margin: auto;
+}
+.posts .post {
+  padding: 14px 18px;
+  margin: 17px 0;
+}
+.post .postBody {
+  padding: 12px 0;
+  font-size: 20px;
+  gap: 20px;
+  margin-top: 8px;
+}
+.postBody > svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+}
+.postBody small {
+  font-size: 14px;
+}
+.post > .line {
+  gap: 12px;
+}
+.cloudEmpty {
+  padding: 70px 20px;
+  text-align: center;
+  background: var(--panel);
+  border-radius: var(--rad);
+}
+.cloudEmpty svg {
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+.inboxCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 18px 0;
+  gap: 14px;
+}
+.inboxCols.split {
+  grid-template-columns: minmax(205px, 0.7fr) minmax(0, 1.3fr);
+}
+.inboxCols .group {
+  align-self: start;
+  margin: 0;
+}
+.inboxCols .note {
+  gap: 15px;
+  min-height: 77px;
+  padding: 12px 16px;
+}
+.note > .grow {
+  flex: 1;
+  min-width: 0;
+}
+.note small {
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.note .cut {
+  white-space: nowrap;
+}
+.split .note > small {
+  display: none;
+}
+.conversation {
+  background: var(--panel);
+  border-radius: var(--rad);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.conversation .pill {
+  justify-self: end;
+}
+.conversation article {
+  background: var(--soft);
+  border-radius: 16px;
+  margin: 12px 0;
+  padding: 14px;
+}
+.conversation p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  user-select: text;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+#threadBody {
+  max-height: 42vh;
+  overflow: auto;
+}
+.conversation textarea {
+  user-select: text;
+}
+#reply {
+  resize: vertical;
+}
+#enter {
+  margin-top: 8px;
+}
+@container (max-width:680px) {
+  .inboxCols.split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

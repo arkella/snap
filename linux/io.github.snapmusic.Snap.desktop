@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=snap.
+GenericName=Music Player
+GenericName[ru]=РњСѓР·С‹РєР°Р»СЊРЅС‹Р№ РїР»РµРµСЂ
+Comment=Listen to SoundCloud with Snap
+Comment[ru]=РЎР»СѓС€Р°Р№ SoundCloud РІ Snap
+Exec=snap-music
+Icon=io.github.snapmusic.Snap
+Terminal=false
+Categories=AudioVideo;Audio;Music;Player;
+StartupNotify=true

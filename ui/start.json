@@ -1,0 +1,58 @@
+[
+  {
+    "id": "https://soundcloud.com/odesza/a-moment-apart",
+    "title": "A Moment Apart",
+    "art": "https://i1.sndcdn.com/artworks-nU2mhziz3vmX-0-t500x500.png",
+    "seconds": 234,
+    "artist": "ODESZA"
+  },
+  {
+    "id": "https://soundcloud.com/bonobo/kerala",
+    "title": "Kerala",
+    "art": "https://i1.sndcdn.com/artworks-nd5do3eR82sw-0-t500x500.png",
+    "seconds": 237,
+    "artist": "Bonobo"
+  },
+  {
+    "id": "https://soundcloud.com/flume/never-be-like-you-feat-kai",
+    "title": "Never Be Like You feat. Kai",
+    "art": "https://i1.sndcdn.com/artworks-000143264206-mtz96c-t500x500.jpg",
+    "seconds": 235,
+    "artist": "Flume"
+  },
+  {
+    "id": "https://soundcloud.com/recordmakers/11-kavinsky-nightcall-1",
+    "title": "Kavinsky - Nightcall",
+    "art": "https://i1.sndcdn.com/artworks-000005211471-me841b-t500x500.jpg",
+    "seconds": 260,
+    "artist": "Record Makers"
+  },
+  {
+    "id": "https://soundcloud.com/richarddjames/avril-14th",
+    "title": "Avril 14th",
+    "art": "https://i1.sndcdn.com/artworks-0HVqjeC1Tp9M-0-t500x500.png",
+    "seconds": 125,
+    "artist": "Aphex Twin"
+  },
+  {
+    "id": "https://soundcloud.com/tycho/tycho-awake",
+    "title": "Awake",
+    "art": "https://i1.sndcdn.com/artworks-000060116506-zfp3zc-t500x500.jpg",
+    "seconds": 283,
+    "artist": "Tycho"
+  },
+  {
+    "id": "https://soundcloud.com/porter-robinson/porter-robinson-madeon-shelter-5",
+    "title": "Porter Robinson & Madeon - Shelter",
+    "art": "https://i1.sndcdn.com/artworks-000189983181-azrg5q-t500x500.jpg",
+    "seconds": 219,
+    "artist": "Porter Robinson"
+  },
+  {
+    "id": "https://soundcloud.com/sanholobeats/light",
+    "title": "San Holo - Light",
+    "art": "https://i1.sndcdn.com/artworks-000194831948-421rj4-t500x500.jpg",
+    "seconds": 240,
+    "artist": "San Holo"
+  }
+]

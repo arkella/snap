@@ -1,2 +1,3 @@
-release/
-*.log
+.tools/
+target/
+*.local

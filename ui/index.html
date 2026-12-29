@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>snap.</title><link rel="icon" href="snap.ico"><link rel="preconnect" href="https://w.soundcloud.com"><link rel="preconnect" href="https://i1.sndcdn.com">
+    <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="account.css"><link rel="stylesheet" href="wave.css"><link rel="stylesheet" href="network.css"><link rel="stylesheet" href="playlists.css"><link rel="stylesheet" href="artists.css"></head>
+  <body class="lite">
+    <div id="launch" role="status" aria-label="Загрузка snap."><div class="wordmark" aria-hidden="true"><span style="--index:0">s</span><span style="--index:1">n</span><span style="--index:2">a</span><span style="--index:3">p</span><span style="--index:4">.</span></div></div>
+<div hidden aria-hidden="true"><!--snap-icons--></div>
+    
+<div id="welcome" hidden>
+<div class="snapBar"><strong class="logo">snap<i></i></strong><div class="windowBtns line"></div></div>
+<section class="welcomeCard">
+<div class="loginCover"><div id="welcomeArt"></div><strong><img src="snap.ico" style="height:1.04em;border-radius:22%;vertical-align:middle" alt="Snap"></strong></div>
+<div class="loginBody">
+<h1>Твоя музыка в Snap</h1>
+<p>Войди, чтобы слушать любимые треки, плейлисты и подборки SoundCloud.</p>
+<button class="primary pill wide" id="enter"></button>
+<small id="entryNote" role="status">Почта, Google, Apple или Facebook · вход сохранится до выхода из аккаунта</small>
+<button type="button" class="networkHelp" id="networkHelp">Проблемы с подключением?</button>
+</div></section></div>
+<dialog id="connection"><form method="dialog"><div class="spread"><h2>Подключение SoundCloud</h2><button class="pill" aria-label="Закрыть">✕</button></div><p>Если у тебя есть Zapret 2.0, выбери его распакованную папку. Snap добавит адреса сайта, обложек и плеера в <b>lists/list-general-user.txt</b>.</p><p>Список действует для всех приложений. Snap не запускает Zapret и не устанавливает драйверы.</p><button id="setDomains" type="button" class="primary wide pill">Выбрать папку Zapret</button><button type="button" class="pill wide" id="copyDomains">Скопировать список доменов</button><small role="status" id="networkStatus"></small></form></dialog>
+<div id="sitePanel" hidden><div class="snapBar"><button class="pill" id="siteBack"></button><b id="siteTitle"></b><small>soundcloud.com</small><div class="windowBtns line"></div></div><div id="siteRect">Открываем форму входа…</div></div>
+<div id="avatarMenu" hidden></div>
+<div id="wall"></div>
+    <div id="weather"></div>
+    <div id="shade" hidden></div>
+    <header>
+      <div class="line">
+        <button class="logo" data-do="home" aria-label="Snap">snap<i></i></button>
+        <div id="nav" class="line"></div>
+      </div>
+      <div class="line" id="center">
+        <span id="house"></span>
+        <form id="search">
+          <span id="mag"></span
+          ><input
+            id="query" spellcheck="false" aria-label="Поиск музыки" aria-controls="finder" aria-expanded="false"
+            placeholder="Что хочешь включить?"
+            maxlength="300"
+            autocomplete="off"
+          />
+        </form><div id="finder" hidden></div>
+      </div>
+      <div class="line" id="tools"></div>
+    </header>
+    <div id="shell">
+      <aside id="left"></aside><div id="sizer" role="separator" aria-label="Ширина медиатеки" tabindex="0" aria-orientation="vertical" aria-valuemin="72" aria-valuemax="510" title="Перетащи границу · Двойной щелчок для сброса"></div>
+      <main id="main"></main>
+      <aside id="right"></aside>
+    </div>
+    <footer>
+      <div id="current" class="line"></div>
+      <div id="transport">
+        <div class="line" id="controls"></div>
+        <div id="timeline" class="line">
+          <small id="pos">0:00</small
+          ><input
+            type="range"
+            id="seek"
+            min="0"
+            max="1"
+            value="0"
+            step="any"
+            aria-label="Перемотка"
+          /><small id="duration"></small>
+        </div>
+      </div>
+      <div class="line" id="extras"><div id="extraButtons"></div><input type="range" min="0" max="1" step=".001" id="vol" aria-label="Громкость"></div>
+    </footer>
+    <div id="wave" hidden></div><div id="stream"><div id="widgetHelp"></div></div>
+    <div id="popup" hidden></div>
+    <div id="toast" hidden role="status"></div>
+    <input type="file" id="files" multiple hidden accept="audio/*" /><input
+      type="file"
+      id="upload"
+      hidden
+    />
+    <script src="locale.js"></script><script src="dsp.js"></script><script src="sound.js"></script>
+    <script src="profile.js"></script>
+    <script src="studio.js"></script>
+    <script src="account.js"></script><script src="wave.js"></script><script src="network.js"></script><script src="playlists.js"></script><script src="artists.js"></script><script src="preload.js"></script><script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,329 @@
+#sitePanel.loginPanel {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(512px, 96vw);
+  height: min(754px, 97vh);
+  border: 1px solid #ffffff24;
+  border-radius: 22px;
+  box-shadow:
+    0 0 0 100vmax #090709e6,
+    0 24px 95px #000b;
+  background: #181518;
+  grid-template-rows: 56px 1fr;
+}
+.loginPanel .windowBtns {
+  display: none;
+}
+.loginPanel #siteTitle {
+  margin-right: auto;
+}
+.loginPanel #siteRect {
+  overflow: hidden;
+}
+#listMenu {
+  position: fixed;
+  z-index: 28;
+  background: color-mix(in srgb, var(--panel), var(--fg) 3%);
+  width: 214px;
+  padding: 6px;
+  border: 1px solid #ffffff0a;
+  box-shadow: 0 10px 38px #0006;
+  border-radius: 12px;
+  max-height: 96vh;
+  overflow: auto;
+}
+#listMenu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  gap: 12px;
+  justify-content: start;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 8px;
+  color: color-mix(in srgb, var(--fg) 77%, transparent);
+}
+#listMenu button:hover {
+  background: var(--soft);
+  color: var(--fg);
+}
+#listMenu svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0.8;
+}
+#listMenu .danger,
+.sheet .danger {
+  color: #ff295b;
+  margin-top: 8px;
+  border-top: 1px solid #8882;
+}
+#listMenu .danger:hover,
+#listMenu [data-confirm] {
+  background: #ff325618;
+  color: #ff295b;
+}
+#popup .sheet:has(.downloadChoice, .coverEdit, .prefSwitch) {
+  width: min(432px, 96vw);
+  padding: 30px 18px 24px;
+}
+.sheet .downloadChoice {
+  width: 100%;
+  gap: 13px;
+  min-height: 84px;
+  padding: 10px 4px;
+  margin-top: 12px;
+  text-align: left;
+}
+.downloadChoice small.cut {
+  white-space: normal;
+  line-height: 1.45;
+  margin-top: 5px;
+}
+.downloadIcon,
+.listBadge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.downloadIcon {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #8882;
+}
+.downloadChoice .downloadIcon svg {
+  margin: 0;
+  width: 21px;
+  height: 21px;
+}
+.listBadge.download {
+  background: linear-gradient(140deg, #ff647f, #d6004f);
+  color: white;
+}
+.listBadge.folder-open {
+  background: linear-gradient(140deg, #7564d4, #4d2666);
+  color: white;
+}
+#left .pin > svg,
+#left .folder-open > svg {
+  width: 14px;
+  opacity: 0.6;
+}
+#left .child {
+  padding-left: 22px;
+}
+#left:has(.libTitle .hide) .row.pin > .grow {
+  min-width: 0;
+}
+#toast button {
+  background: #8882;
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 750;
+  margin-left: 12px;
+  padding: 7px 10px;
+}
+#toast:has(button) {
+  padding: 8px 10px 8px 16px;
+}
+.coverEdit {
+  gap: 12px;
+}
+.coverEdit .box {
+  display: flex;
+  gap: 7px;
+  font-size: 13px;
+  height: 36px;
+  margin-bottom: 4px;
+}
+#chosenImage img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+#sketch canvas {
+  display: block;
+  width: min(310px, 100%);
+  margin: 12px auto;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.sheet #listInfo {
+  display: block;
+  margin-top: 8px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  resize: vertical;
+  min-height: 100px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.sheet:has(.prefSwitch) .group {
+  margin: 11px 0;
+}
+.prefSwitch {
+  display: flex;
+  width: 39px;
+  height: 23px;
+  background: #8885;
+  border-radius: 16px;
+  padding: 3px;
+}
+.prefSwitch:before {
+  content: "";
+  width: 17px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0003;
+}
+.prefSwitch.on {
+  background: var(--accent);
+  justify-content: flex-end;
+}
+.sheet:has(.downloadChoice) h2 {
+  margin-bottom: 4px;
+}
+
+#undoStack {
+  position: fixed;
+  bottom: 132px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: grid;
+  gap: 6px;
+}
+.removalNotice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 16px;
+  border-radius: 11px;
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 0 10px 32px #0005;
+  font-size: 13px;
+}
+.removalNotice button {
+  padding: 7px 10px;
+  background: #8882;
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 750;
+}
+#listMenu .remoteDelete,
+.sheet .remoteDelete {
+  height: 48px;
+  display: grid;
+  gap: 0;
+  align-content: center;
+  text-align: left;
+}
+.remoteDelete small {
+  font-size: 11px;
+}
+#listMenu {
+  max-height: calc(100vh - 26px);
+}
+
+.collapsed #left .child {
+  padding-left: 0;
+}
+.collapsed #left .row.pin > svg,
+.collapsed #left .row.folder-open > svg {
+  display: none;
+}
+#left .row.pin > svg {
+  color: var(--accent);
+}
+#listMenu:has(.remoteDelete) {
+  transform: translateY(-16px);
+}
+
+.sheet:has(.songPicker) {
+  width: min(514px, 95vw);
+  padding: 26px 20px 20px;
+}
+.songPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.songPicker h2 {
+  margin: 0 40px 5px 0;
+}
+.pickerQuery {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 0 12px;
+  gap: 10px;
+}
+.pickerQuery:focus-within {
+  outline: 1px solid var(--accent);
+}
+.pickerQuery input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: 0;
+  padding: 13px 0;
+  min-width: 0;
+}
+.pickerRows {
+  height: clamp(155px, 40vh, 414px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pickerHeading {
+  height: 20px;
+  padding: 0 6px;
+}
+.pickerHeading button {
+  font-size: 12px;
+}
+.pickerBottom {
+  border-top: 1px solid var(--soft);
+  padding: 14px 0 0 6px;
+  gap: 10px;
+}
+.pickerBottom .primary {
+  min-width: 42%;
+  height: 44px;
+}
+.sheet .row.songChoice {
+  gap: 12px;
+  width: 100%;
+  padding: 7px;
+  border-radius: 12px;
+  margin: 2px 0;
+}
+.songChoice.chosen {
+  background: var(--tint);
+}
+.pickMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+.chosen .pickMark {
+  background: var(--accent);
+  color: white;
+}
+.sheet .songChoice .pickMark svg {
+  color: inherit;
+  opacity: 1;
+}

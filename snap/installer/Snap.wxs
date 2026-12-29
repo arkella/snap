@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Snap" Language="1033" Version="0.13.0" Manufacturer="Snap Desktop" UpgradeCode="4BF0749C-019D-441A-8334-40390045EA94">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x86" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Snap is installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Condition Message="Snap requires 64-bit Windows.">Installed OR VersionNT64</Condition>
+    <Property Id="INSTALLFOLDER" Secure="yes"/>
+    <Property Id="MENULINK" Secure="yes" Value="1"/>
+    <Property Id="DESKTOPLINK" Secure="yes" Value="1"/>
+    <Property Id="ARPNOMODIFY" Value="1"/>
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
+    <Icon Id="SnapIcon.exe" SourceFile="$(var.App)\snap..exe"/>
+    <Property Id="ARPPRODUCTICON" Value="SnapIcon.exe"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="DesktopFolder"/>
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="Snap">
+          <Component Id="Client" Guid="*">
+            <File Id="Exe" Source="$(var.App)\snap..exe" KeyPath="yes"/>
+          </Component>
+          <Component Id="StartMenu" Guid="E7DA98EE-BDD7-46E4-93E6-21AC66AE0303">
+            <Condition>MENULINK = "1"</Condition>
+            <Shortcut Id="Menu" Name="Snap" Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER" Target="[#Exe]" Icon="SnapIcon.exe"/>
+            <RegistryValue Root="HKLM" Key="Software\SnapDesktop" Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
+          </Component>
+          <Component Id="Loader" Guid="*"><File Id="WebView" Source="$(var.App)\WebView2Loader.dll" KeyPath="yes"/></Component>
+          <Component Id="Guide" Guid="*"><File Id="Readme" Source="$(var.App)\README.md" KeyPath="yes"/></Component>
+          <Component Id="Desktop" Guid="469C50FF-A087-4859-A364-409D817EE3E1">
+            <Condition>DESKTOPLINK = "1"</Condition>
+            <Shortcut Id="Link" Directory="DesktopFolder" Name="Snap" Target="[#Exe]" WorkingDirectory="INSTALLFOLDER" Icon="SnapIcon.exe"/>
+            <RegistryValue Root="HKLM" Key="Software\SnapDesktop" Name="DesktopLink" Type="integer" Value="1" KeyPath="yes"/>
+          </Component>
+          <Directory Id="Speech" Name="speech">
+            <Component Id="Recognizer" Guid="A072FA11-2056-4151-AC60-1D34262B4559">
+              <File Id="Asr0" Source="$(var.App)\speech\whisper-cli.exe" KeyPath="yes"/>
+              <File Id="Asr1" Source="$(var.App)\speech\ggml.dll"/>
+              <File Id="Asr2" Source="$(var.App)\speech\ggml-base.dll"/>
+              <File Id="Asr3" Source="$(var.App)\speech\ggml-cpu.dll"/>
+              <File Id="Asr4" Source="$(var.App)\speech\whisper.dll"/>
+              <File Id="Asr5" Source="$(var.App)\speech\tiny.bin"/>
+              <File Id="Asr6" Source="$(var.App)\speech\engine.txt"/>
+              <File Id="Asr7" Source="$(var.App)\speech\model.txt"/>
+            </Component>
+          </Directory>
+          <Directory Id="Legal" Name="licenses">
+            <Component Id="Notices" Guid="A0AFC06E-97E0-465F-A690-58366F42CE9D">
+              <File Id="Rust" Source="$(var.App)\licenses\Rust.txt" KeyPath="yes"/>
+              <File Id="Oswald" Source="$(var.App)\licenses\oswald.txt"/>
+              <File Id="Manrope" Source="$(var.App)\licenses\manrope.txt"/>
+              <File Id="Fedora" Source="$(var.App)\licenses\Fedora.txt"/>
+              <File Id="Hls" Source="$(var.App)\licenses\hls.js.txt"/>
+              <File Id="Lucide" Source="$(var.App)\licenses\lucide-static.txt"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Snap" Title="Snap" Level="1">
+      <ComponentRef Id="StartMenu"/><ComponentRef Id="Recognizer"/><ComponentRef Id="Client"/><ComponentRef Id="Loader"/><ComponentRef Id="Guide"/><ComponentRef Id="Desktop"/><ComponentRef Id="Notices"/>
+    </Feature>
+  </Product>
+</Wix>

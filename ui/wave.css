@@ -1,0 +1,556 @@
+body {
+  grid-template-rows: 74px minmax(0, 1fr) 95px;
+  padding: 0 12px 14px;
+}
+footer {
+  height: 81px;
+  margin-top: 14px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--panel) 94%, var(--fg));
+}
+#current small,
+#timeline small {
+  font-size: 11px;
+}
+#current .grow {
+  max-width: 148px;
+}
+#transport {
+  width: clamp(294px, 29vw, 555px);
+}
+#controls {
+  gap: 10px;
+}
+#controls .primary {
+  height: 42px;
+  width: 42px;
+}
+#controls svg,
+#extras svg,
+#current .icon svg {
+  height: 16px;
+  width: 16px;
+}
+#timeline {
+  margin-top: 2px;
+  gap: 10px;
+}
+#extras {
+  gap: 8px;
+}
+#extras #vol {
+  width: 112px;
+  max-width: 112px;
+}
+#extraButtons {
+  display: contents;
+}
+
+#timeline small,
+.waveSeek span {
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: center;
+}
+:is(#seek, #waveSeek, #vol, #waveVol) {
+  --fill: var(--accent);
+  height: 20px;
+  margin-block: 0;
+  touch-action: none;
+  background: transparent;
+  cursor: pointer;
+}
+:is(#vol, #waveVol) {
+  --fill: var(--fg);
+}
+:is(#vol, #waveVol):is(:hover, :active, :focus-visible) {
+  --fill: var(--accent);
+}
+:is(#seek, #waveSeek, #vol, #waveVol)::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--fill) var(--pct, 0%),
+    color-mix(in srgb, var(--fg) 17%, transparent) 0
+  );
+}
+:is(#seek, #waveSeek, #vol, #waveVol)::-webkit-slider-thumb {
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: var(--fill);
+}
+:is(#vol, #waveVol)::-webkit-slider-thumb {
+  opacity: var(--level-on, 1);
+}
+:is(#seek, #waveSeek)::-webkit-slider-thumb {
+  transform: scale(0);
+}
+:is(#seek, #waveSeek):is(
+    :hover,
+    :active,
+    :focus-visible
+  )::-webkit-slider-thumb {
+  transform: scale(2.4);
+}
+:is(#seek, #waveSeek, #vol, #waveVol):focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (max-width: 1100px) {
+  #extras #vol {
+    width: 76px;
+  }
+  #extras {
+    gap: 3px;
+  }
+}
+.home .heroes {
+  grid-template-columns: 1.02fr 1fr;
+  gap: 12px;
+}
+.home .streamHero {
+  background:
+    radial-gradient(ellipse 32% 86% at 91% 61%, #264a9b 8%, transparent 56%),
+    radial-gradient(
+      ellipse 48% 130% at 92% 70%,
+      #e51852 12%,
+      #ff3665 49%,
+      transparent 65%
+    ),
+    linear-gradient(130deg, #fff8fb, #f9dee9);
+}
+.home .streamHero .line {
+  max-width: 70%;
+}
+.home .streamHero .circle {
+  flex: none;
+}
+.home .hero.daily {
+  background: linear-gradient(155deg, #ffe5ed, #ffb2ca 47%, #ff709a);
+  box-shadow: none;
+}
+.home .hero.daily .line {
+  max-width: 76%;
+}
+.home .hero .title {
+  margin-top: 1.4cqw;
+  font-size: clamp(44px, 8cqw, 97px);
+  transform: skew(-5deg) scaleX(0.7);
+  transform-origin: 0 50%;
+}
+.ink {
+  color: transparent !important;
+  background: linear-gradient(#ff285d 26%, #ffa6bf 57%, #ff295e 85%);
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.06em;
+}
+.deck {
+  background: linear-gradient(135deg, #ff678e 30%, #bbacfa 84%, #ff81ad);
+}
+.deck em {
+  position: absolute;
+  bottom: 5%;
+  right: 7%;
+  font: 900 24px/1 Snap;
+  color: #fff;
+  letter-spacing: -1px;
+}
+.deck em i {
+  color: #ff295f;
+}
+.albumStrip .newTile .art {
+  background: var(--soft);
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+}
+.albumStrip .newTile .art svg {
+  width: 27px;
+  height: 27px;
+}
+.dayPage {
+  min-height: 100%;
+  background: linear-gradient(#af2858, transparent 510px);
+  border-radius: var(--rad);
+}
+.dayWrap {
+  width: min(97%, 1140px);
+  margin: auto;
+  padding: 20px 10px 24px;
+}
+.dayHead {
+  align-items: flex-end;
+  gap: 22px;
+}
+.dayHead .deck {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: clamp(130px, 12vw, 188px);
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+.dayHead h1 {
+  font-size: clamp(36px, 3vw, 60px);
+  letter-spacing: -0.05em;
+  margin: 4px 0;
+}
+.dayWrap p,
+.dayHead small {
+  opacity: 0.7;
+  font-size: 13px;
+}
+.dayActions {
+  padding: 10px 0;
+}
+.dayActions .circle {
+  width: 50px;
+  height: 50px;
+}
+#wave {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  color: white;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 14% 103% at 52% 32%, #ff275e 3%, transparent 72%),
+    radial-gradient(ellipse 56% 90% at 14% 15%, #352033, transparent),
+    linear-gradient(150deg, #1d131d, #19172a);
+}
+#wave:before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    ellipse 65% 6% at 51% 58%,
+    #ffd6f788,
+    #33b7ff99 40%,
+    transparent 70%
+  );
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+#wave:after,
+.home .hero.streamHero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  background-size: 190px;
+  pointer-events: none;
+  display: block;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+.home .hero.streamHero:after {
+  opacity: 0.23;
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+.waveHead {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  top: 4.7%;
+  left: 5.8%;
+  right: 6.8%;
+  gap: 1vw;
+  z-index: 1;
+}
+.waveHead button,
+.waveControls .pale,
+.tunePane > .pill {
+  background: #fff8fb;
+  color: #190f18;
+  font-weight: 780;
+}
+.waveHead button {
+  height: clamp(36px, 4.7vh, 54px);
+  font-size: clamp(14px, 1.08vw, 24px);
+  padding: 0 1.15vw;
+}
+.waveHead .circle {
+  width: 6.5vh;
+  height: 6.5vh;
+  padding: 0;
+}
+.waveHead .circle svg {
+  width: 48%;
+  height: 48%;
+}
+.waveHead .lit {
+  background: var(--accent);
+  color: var(--on);
+}
+.waveCover {
+  position: absolute;
+  left: 56%;
+  top: 51%;
+  transform: translateY(-50%) rotate(-1.7deg);
+  width: min(24.4vw, 47vh);
+  aspect-ratio: 1;
+  z-index: 1;
+}
+.waveCover .art {
+  border-radius: 11%;
+  box-shadow: 0 16px 36px #15072847;
+}
+.waveLeft {
+  position: absolute;
+  left: 10.3%;
+  bottom: 21.5%;
+  width: 41%;
+  z-index: 1;
+}
+.waveLeft h1 {
+  font-size: clamp(23px, 2.18vw, 60px);
+  letter-spacing: -0.055em;
+  margin: 4vh 0 0;
+}
+.waveLeft > b {
+  color: #fff9;
+  font-size: clamp(15px, 1.24vw, 27px);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.waveLeft p {
+  color: #ffffff70;
+  margin: 2.2vh 0 0;
+  font-size: clamp(12px, 1vw, 22px);
+}
+#waveWords .ink {
+  display: inline-block;
+  font: 700 19.8vh/1.05 Poster;
+  transform: skew(-4deg) scaleX(0.6);
+  transform-origin: left center;
+}
+.waveLine {
+  font-size: min(2.2vw, 4.8vh);
+  text-align: left;
+  font-weight: 800;
+  justify-content: start;
+  display: block;
+  opacity: 0.48;
+  filter: blur(2px);
+  margin-top: 3vh;
+  max-height: 12vh;
+  overflow: hidden;
+}
+.waveLine:first-child {
+  opacity: 1;
+  filter: none;
+}
+.waveLine:last-child {
+  opacity: 0.25;
+  filter: blur(5px);
+}
+.waveBottom {
+  position: absolute;
+  left: 10.3%;
+  bottom: 2.85%;
+  z-index: 2;
+}
+.waveControls {
+  display: flex;
+  gap: 1.3vw;
+  align-items: center;
+  margin-bottom: 2vh;
+}
+.waveControls > button:not(.pill) {
+  height: min(7.5vh, 5vw);
+  width: min(7.5vh, 5vw);
+  border-radius: 50%;
+}
+.waveControls button:not(.pink, .pale),
+.waveVolume {
+  background: #170d1788;
+  border: 1px solid #fff3;
+}
+.waveControls .icon svg {
+  width: 39%;
+  height: 39%;
+}
+.waveControls button.pink {
+  width: min(10.5vh, 7.3vw);
+  height: min(10.5vh, 7.3vw);
+  background: radial-gradient(circle at 30% 25%, white, #ff356b 34%, #ce003a);
+  box-shadow: 0 10px 27px #e4164755;
+}
+.waveControls .pill,
+.waveVolume {
+  height: 5.6vh;
+  font-size: clamp(13px, 1vw, 24px);
+}
+.waveControls .pill {
+  padding: 0 1.4vw;
+}
+.waveVolume {
+  border-radius: 5vh;
+  display: flex;
+  align-items: center;
+  padding: 0 0.45vw;
+}
+.waveVolume input {
+  max-width: 0;
+  opacity: 0;
+}
+.waveVolume:hover input,
+.waveVolume:focus-within input {
+  max-width: 11vw;
+  opacity: 1;
+  margin-right: 1vw;
+}
+.waveSeek {
+  width: 34vw;
+  color: #fffb;
+  font-size: clamp(11px, 0.95vw, 23px);
+}
+.waveSeek input {
+  flex: 1;
+  --accent: white;
+  height: 6px;
+}
+.sheet:has(.waveList) {
+  width: min(434px, 92vw);
+  height: 87.5vh;
+  padding: 30px 12px 16px;
+}
+.waveList .row {
+  padding: 6px 8px;
+  gap: 10px;
+}
+.waveList .currentWave {
+  background: #efd2dd;
+  color: #24141b;
+  margin: 12px 0;
+}
+.currentWave small {
+  color: #63515b;
+}
+.waveList > .line {
+  margin: 8px 0 15px;
+}
+#popup:has(.tunePane) {
+  justify-content: end;
+  padding: 18px 24px;
+}
+.sheet:has(.tunePane) {
+  width: 380px;
+  border-radius: 24px;
+  padding: 17px;
+}
+.sheet:has(.tunePane):before,
+.sheet:has(.tunePane) > .circle {
+  display: none;
+}
+.tunePane .group {
+  margin: 12px 0;
+}
+.tunePane select {
+  background: var(--panel);
+  color: var(--muted);
+  border: 0;
+  max-width: 55%;
+}
+.tunePane input {
+  appearance: none;
+  background: #ffffff22;
+  width: 41px;
+  height: 25px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.tunePane input:checked {
+  background: var(--accent);
+}
+.tunePane input::before {
+  content: "";
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fffbfd;
+  margin: 3px;
+  box-shadow: 0 2px 6px #0005;
+}
+.tunePane input:checked::before {
+  transform: translateX(16px);
+}
+.tunePane label.row {
+  min-height: 49px;
+  padding: 8px 14px;
+}
+.tunePane select {
+  background: transparent;
+}
+.tunePane option {
+  background: var(--panel);
+  color: var(--text);
+}
+.tunePane .group {
+  background: #ffffff10;
+}
+.waveControls .waveVolume button {
+  background: transparent;
+  border: 0;
+}
+.sheet:has(.tunePane) {
+  background: color-mix(in srgb, var(--panel), #ae2455 9%);
+}
+#wave:not([hidden]) ~ #stream.waiting iframe,
+#wave:not([hidden]) ~ #stream.waiting #widgetHelp {
+  z-index: 9;
+}
+
+.home .hero.daily.calendarDay {
+  container-type: inline-size;
+  background: linear-gradient(130deg, #402c39, #271d27);
+  color: #fff3fa !important;
+}
+.home .hero.calendarDay .title {
+  position: absolute;
+  top: 15%;
+  left: 5%;
+  font-size: min(14cqw, 76px);
+  transform: skew(-5deg) scaleX(0.78);
+  line-height: 1.04;
+}
+.home .calendarDay .dateNumber {
+  position: absolute;
+  right: 4%;
+  top: 6%;
+  font: 700 min(51cqw, 265px) / 1 Poster;
+  letter-spacing: -0.05em;
+  transform-origin: right;
+  transform: skew(-4deg) scaleX(0.72);
+  background: linear-gradient(#2269e3 34%, #3697ff 67%, #b4ecff);
+  background-clip: text;
+  color: transparent;
+}
+.home .hero.calendarDay .circle {
+  background: radial-gradient(circle at 30% 20%, white, #ff376d 35%, #d50039);
+  width: clamp(34px, 10cqw, 50px);
+  height: clamp(34px, 10cqw, 50px);
+}
+.home .hero.calendarDay .line {
+  max-width: 64%;
+}
+.home .calendarDay:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h120v120H0z'/%3E%3C/svg%3E");
+  background-size: 140px;
+  mix-blend-mode: overlay;
+  opacity: 0.38;
+}
