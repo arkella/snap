@@ -4,7 +4,7 @@
 
 To change the interface language, open **Settings → Appearance → Language** and choose **ru** or **en**.
 
-Неофициальный клиент SoundCloud. Для установки запустите Snap-Setup-0.13.exe. Мастер предлагает папку Program Files (x86)\Snap, позволяет выбрать другой каталог и независимо выбрать ярлыки на рабочем столе и в меню «Пуск». Windows запросит права администратора. Удаление доступно через «Программы и компоненты». Для переносной версии распакуйте всю папку из ZIP и запустите **snap..exe**. Оставьте WebView2Loader.dll и папку speech рядом с программой. Нужен [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Подписи издателя нет. Перед обновлением закройте предыдущую версию.
+Неофициальный клиент SoundCloud. Для установки запустите Snap-Setup.exe. Мастер предлагает папку Program Files (x86)\Snap, позволяет выбрать другой каталог и независимо выбрать ярлыки на рабочем столе и в меню «Пуск». Windows запросит права администратора. Удаление доступно через «Программы и компоненты». Для переносной версии распакуйте всю папку из ZIP и запустите **snap..exe**. Оставьте WebView2Loader.dll и папку speech рядом с программой. Нужен [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Подписи издателя нет. Перед обновлением закройте предыдущую версию.
 
 ## Вход и аккаунт
 
